@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" data-i18n="title">Grade calculator</a>
+    <nav class="nav">
+      <a href="#average" data-i18n="navAvg">Average</a>
+      <a href="#weighted" data-i18n="navWeighted">Weighted</a>
+      <a href="#final" data-i18n="navFinal">Final exam</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="langs" role="group" data-i18n-aria="language" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="ru">Русский</button>
+      <button type="button" data-lang="hy">Հայերեն</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1 data-i18n="title">Grade calculator</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <p class="scale-note" data-i18n="scaleNote"></p>
+  </section>
+
+  <section class="tool" id="average">
+    <h2 data-i18n="avgTitle"></h2>
+    <p class="help" data-i18n="avgHelp"></p>
+    <div class="rows" id="avg-rows"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="avg-add" data-i18n="addMark"></button>
+      <button type="button" class="btn secondary" id="avg-clear" data-i18n="clear"></button>
+    </div>
+    <div class="result" id="avg-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="weighted">
+    <h2 data-i18n="wTitle"></h2>
+    <p class="help" data-i18n="wHelp"></p>
+    <div class="rows" id="w-rows"></div>
+    <p class="total" id="w-total"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="w-add" data-i18n="addSubject"></button>
+      <button type="button" class="btn secondary" id="w-clear" data-i18n="clear"></button>
+    </div>
+    <div class="result" id="w-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="final">
+    <h2 data-i18n="fTitle"></h2>
+    <p class="help" data-i18n="fHelp"></p>
+    <div class="field-grid">
+      <div>
+        <label for="f-current" data-i18n="fCurrent"></label>
+        <input id="f-current" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-done" data-i18n="fDone"></label>
+        <input id="f-done" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-final" data-i18n="fFinalCoef"></label>
+        <input id="f-final" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-target" data-i18n="fTarget"></label>
+        <input id="f-target" type="text" inputmode="decimal" autocomplete="off" value="10">
+      </div>
+    </div>
+    <div class="result" id="f-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="about">
+    <h2 data-i18n="aboutTitle"></h2>
+    <p class="help" data-i18n="aboutText"></p>
+  </section>
+
+</main>
+
+<script src="i18n.js"></script>
+<script src="utils.js"></script>
+<script src="average.js"></script>
+<script src="weighted.js"></script>
+<script src="final.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
