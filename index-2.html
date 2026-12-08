@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade calculator</title>
+  <meta name="description" content="Grade calculator for UFAR students: simple average, weighted average and the mark you need in the final exam. Marks out of 20.">
+  <meta name="theme-color" content="#0F2A43">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2A43'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23E8832A'%3E20%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="utils.js" defer></script>
+  <script src="average.js" defer></script>
+  <script src="weighted.js" defer></script>
+  <script src="final.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" data-i18n="title">Grade calculator</a>
+    <nav class="nav">
+      <a href="#average" data-i18n="navAvg">Average</a>
+      <a href="#weighted" data-i18n="navWeighted">Weighted</a>
+      <a href="#final" data-i18n="navFinal">Final exam</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="langs" role="group" data-i18n-aria="language" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="ru">Русский</button>
+      <button type="button" data-lang="hy">Հայերեն</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <noscript>
+    <p class="result is-error">This calculator needs JavaScript. Please turn it on in your browser settings.</p>
+  </noscript>
+
+  <section class="hero">
+    <h1 data-i18n="title">Grade calculator</h1>
+    <p class="tagline" data-i18n="tagline">Work out your average, weigh your subjects, and find the mark you need in the final.</p>
+    <p class="scale-note" data-i18n="scaleNote">All marks are out of 20. The pass mark is 10.</p>
+  </section>
+
+  <section class="tool" id="average">
+    <h2 data-i18n="avgTitle">Simple average</h2>
+    <p class="help" data-i18n="avgHelp">Enter your marks. Every mark counts the same.</p>
+    <div class="rows" id="avg-rows"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="avg-add" data-i18n="addMark">Add a mark</button>
+      <button type="button" class="btn secondary" id="avg-clear" data-i18n="clear">Clear all</button>
+    </div>
+    <div class="result" id="avg-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="weighted">
+    <h2 data-i18n="wTitle">Weighted average</h2>
+    <p class="help" data-i18n="wHelp">Give each subject its coefficient. A subject with coefficient 4 counts twice as much as one with coefficient 2.</p>
+    <div class="rows" id="w-rows"></div>
+    <p class="total" id="w-total"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="w-add" data-i18n="addSubject">Add a subject</button>
+      <button type="button" class="btn secondary" id="w-clear" data-i18n="clear">Clear all</button>
+    </div>
+    <div class="result" id="w-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="final">
+    <h2 data-i18n="fTitle">What do I need in the final?</h2>
+    <p class="help" data-i18n="fHelp">Enter what you have so far and how much the final counts. We find the mark you need.</p>
+    <div class="field-grid">
+      <div>
+        <label for="f-current" data-i18n="fCurrent">Current average (out of 20)</label>
+        <input id="f-current" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-done" data-i18n="fDone">Coefficients already done</label>
+        <input id="f-done" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-final" data-i18n="fFinalCoef">Coefficient of the final</label>
+        <input id="f-final" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div>
+        <label for="f-target" data-i18n="fTarget">Target average</label>
+        <input id="f-target" type="text" inputmode="decimal" autocomplete="off" value="10">
+      </div>
+    </div>
+    <div class="result" id="f-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="about">
+    <h2 data-i18n="aboutTitle">About this app</h2>
+    <p class="help" data-i18n="aboutText">Made by UFAR students for UFAR students. It runs in your browser, collects no data, and works offline when you open index.html.</p>
+  </section>
+
+</main>
+
+</body>
+</html>
